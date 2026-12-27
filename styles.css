@@ -107,7 +107,7 @@ main{max-width:1120px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 90px}
 .toolbar-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
 #search{flex:1;min-width:230px;color:var(--text);padding:14px 20px;font-size:15px;outline:none;border-radius:999px;
   background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--inset);
-  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);transition:.25s}
+  -webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);transition:.25s}
 #search::placeholder{color:var(--faint)}
 #search:focus{border-color:rgba(255,150,60,.7);box-shadow:var(--inset),0 0 0 4px rgba(224,127,62,.18)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -372,6 +372,6 @@ html[data-theme=light] .tag.diff-入门{color:#15803d}html[data-theme=light] .ta
 }
 #cheat-search,#cve-input{width:100%;color:var(--text);padding:14px 20px;font-size:15px;outline:none;border-radius:999px;
   background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--inset);
-  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+  -webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%)}
 #cheat-search::placeholder,#cve-input::placeholder{color:var(--faint)}
 #cheat-search:focus,#cve-input:focus{border-color:rgba(255,150,60,.7);box-shadow:var(--inset),0 0 0 4px rgba(224,127,62,.18)}
