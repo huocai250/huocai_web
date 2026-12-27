@@ -1,9 +1,31 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="火柴的技术学习博客，记录工程实践、代码与思考。" /><title>火柴 / TECH LOG</title><link rel="stylesheet" href="styles.css" /></head>
-<body><div class="scanlines" aria-hidden="true"></div><header class="topbar"><a class="brand" href="./">HUOCAI<span>/</span>TECH_LOG</a><nav><a href="#posts">文章</a><a href="editor.html" class="write-link">+ 写文章</a><a href="https://github.com/huocai250" target="_blank" rel="noreferrer">GitHub ↗</a></nav></header>
-<main><section class="hero"><p class="prompt"><span>huocai@lab</span>:~$ <b>cat about.txt</b></p><h1>把好奇心<br />编译成<span>作品</span></h1><p class="lede">这里记录我对代码、工具、系统与学习方法的持续实验。每一篇文章都是一次可复现的思考。</p><div class="hero-actions"><a class="button primary" href="#posts">查看文章 <i>↓</i></a><a class="button ghost" href="editor.html">开始写作 <i>→</i></a></div></section>
-<section class="terminal-info"><p><span class="green">●</span> SYSTEM STATUS: BUILDING IN PUBLIC</p><p>STACK: HTML · CSS · JAVASCRIPT · GITHUB PAGES</p></section>
-<section id="posts" class="post-section"><div class="section-title"><span>01</span><h2>最新文章</h2><span class="line"></span></div><div id="post-list" class="post-list" aria-live="polite"><p class="loading">正在读取文章索引…</p></div></section>
-<section class="now-grid"><div><p class="label">CURRENTLY_EXPLORING</p><h2>正在探索</h2></div><ul><li><span>01</span> 从零构建自己的开发工具</li><li><span>02</span> 用小项目理解技术概念</li><li><span>03</span> 公开写作与长期复利</li></ul></section></main>
-<footer><span>© 2026 HUOCAI</span><span>MADE WITH CURIOSITY &amp; CAFFEINE</span><a href="editor.html">WRITE_A_POST →</a></footer><script src="app.js"></script></body></html>
-
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="火柴的渗透日记：网络安全、渗透测试实操与技术学习记录。">
+<title>火柴的渗透日记 / HUOCAI TECH LOG</title><link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>"></head>
+<body>
+<header class="topbar"><a class="brand" href="./">🔥 HUOCAI<span>/</span>TECH_LOG</a>
+<nav><a href="#posts">文章</a><a href="#projects">项目</a><a href="editor.html" class="write-link">+ 写文章</a><a href="https://github.com/huocai250" target="_blank" rel="noreferrer">GitHub ↗</a><button id="theme-btn" type="button">☀ 亮色</button></nav></header>
+<main>
+<section class="hero">
+<p class="prompt"><span>huocai@lab</span>:~$ <b>whoami</b></p>
+<h1>火柴的<br>渗透日记 🔥</h1>
+<p class="lede">专注网络安全与渗透测试，记录技术学习与实战经验。EduSRC、漏洞挖掘、安全工具、靶场复盘——以技术探索安全边界，用实践积累攻防经验。所有内容仅供学习与授权安全测试使用。</p>
+<div class="stats" id="stats"></div>
+</section>
+<section id="posts">
+<div class="section-title"><h2>📚 文章</h2><span class="line"></span></div>
+<div class="toolbar-row"><input id="search" type="search" placeholder="🔍 搜索标题、摘要、正文、标签…"><div class="chips" id="chips"></div></div>
+<div id="post-list" class="post-grid" aria-live="polite"><p class="loading">正在读取文章索引…</p></div>
+</section>
+<section id="projects">
+<div class="section-title"><h2>🛠️ 项目</h2><span class="line"></span></div>
+<div class="projects">
+<a class="project" href="https://github.com/huocai250/Webscanner" target="_blank" rel="noreferrer"><span class="tag">扫描器</span><h3>Webscanner</h3><p>90 个模块、8595 个 PoC 模板的 Web 漏洞扫描器，含攻击链、OOB 回调、SARIF 报告与 Web UI。</p></a>
+<a class="project" href="https://github.com/huocai250/ARTEX-NEXT" target="_blank" rel="noreferrer"><span class="tag">AI 渗透</span><h3>ARTEX-NEXT</h3><p>AI 自主渗透测试系统：三大 AI 自动下发、Worker 执行、攻击面分析与内网拓扑。</p></a>
+<a class="project" href="https://github.com/huocai250" target="_blank" rel="noreferrer"><span class="tag">GitHub</span><h3>huocai250</h3><p>更多项目与代码在 GitHub 主页，公众号「火柴的渗透日记」同步更新。</p></a>
+</div></section>
+</main>
+<footer><span>© 2026 HUOCAI · 火柴的渗透日记</span><span>BUILDING IN PUBLIC 🔥</span><a href="editor.html">WRITE_A_POST →</a></footer>
+<script src="md.js"></script><script src="app.js"></script>
+</body></html>

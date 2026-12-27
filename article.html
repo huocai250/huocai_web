@@ -1,2 +1,23 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>文章 / 火柴 TECH LOG</title><link rel="stylesheet" href="styles.css" /></head><body><header class="topbar"><a class="brand" href="./">HUOCAI<span>/</span>TECH_LOG</a><nav><a href="./">← 全部文章</a><a href="editor.html" class="write-link">+ 写文章</a></nav></header><main class="article"><p id="meta" class="article-meta">LOADING…</p><h1 id="title">正在加载文章</h1><div class="article-actions"><button id="share" type="button">↗ 分享文章</button><button id="delete" type="button" class="danger">删除文章</button></div><article id="body" class="article-body"></article><section class="social"><p class="label">DISCUSSION / REACTIONS</p><div id="giscus"><p>评论与点赞加载中…</p></div></section><section id="delete-panel" class="delete-panel" hidden><p>确认删除？此操作会从公开文章列表中移除文章。</p><input id="delete-token" type="password" placeholder="输入 GitHub 细粒度令牌" /><button id="confirm-delete" type="button" class="danger">确认永久删除</button><p id="delete-status"></p></section></main><script src="blog-config.js"></script><script src="article.js"></script></body></html>
-
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文章 / 火柴的渗透日记</title><link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>"></head>
+<body><div id="progress"></div>
+<header class="topbar"><a class="brand" href="./">🔥 HUOCAI<span>/</span>TECH_LOG</a>
+<nav><a href="./">← 全部文章</a><a href="editor.html" class="write-link">+ 写文章</a><button id="theme-btn" type="button">☀ 亮色</button></nav></header>
+<main><div class="article-wrap">
+<div class="article">
+<p id="meta" class="article-meta">LOADING…</p><h1 id="title">正在加载文章</h1>
+<div class="tags" id="tags"></div>
+<img id="cover" class="article-cover" alt="" hidden>
+<div class="article-actions"><button id="share" type="button">↗ 分享文章</button><button id="copy-link" type="button">🔗 复制链接</button></div>
+<article id="body" class="article-body"></article>
+<nav class="prevnext" id="prevnext"></nav>
+<section class="social"><p class="label">DISCUSSION / REACTIONS</p><div id="giscus"><p>评论与点赞加载中…</p></div></section>
+</div>
+<aside class="toc" id="toc" hidden><h4>目录 CONTENTS</h4><div id="toc-list"></div></aside>
+</div></main>
+<footer><span>© 2026 HUOCAI · 火柴的渗透日记</span><a href="./">← BACK_TO_INDEX</a></footer>
+<button id="backtop" type="button" aria-label="回到顶部">↑</button>
+<script src="blog-config.js"></script><script src="md.js"></script><script src="article.js"></script>
+</body></html>

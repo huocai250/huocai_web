@@ -1,5 +1,29 @@
-const POST_INDEX='posts.json';
-const escapeHtml=(value='')=>value.replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
-function renderPosts(posts){const list=document.querySelector('#post-list');if(!list)return;if(!posts.length){list.innerHTML='<p class="loading">还没有文章。<a href="editor.html">写下第一篇 →</a></p>';return;}list.innerHTML=posts.sort((a,b)=>b.date.localeCompare(a.date)).map(post=>`<a class="post-card" href="article.html?slug=${encodeURIComponent(post.slug)}"><span class="post-date">${post.date}</span><div><span class="tag"># ${post.tag||'TECH'}</span><h3>${escapeHtml(post.title)}</h3><p>${escapeHtml(post.summary)}</p></div><span class="post-arrow">→</span></a>`).join('');}
-fetch(POST_INDEX).then(response=>response.json()).then(renderPosts).catch(()=>{const list=document.querySelector('#post-list');if(list)list.innerHTML='<p class="loading">文章索引加载失败，请稍后再试。</p>';});
-
+let ALL=[],activeTag='全部',query='';
+const list=document.querySelector('#post-list'),chipsEl=document.querySelector('#chips');
+function tagsOf(p){return p.tags||(p.tag?[p.tag]:[]);}
+function render(){
+  const q=query.trim().toLowerCase();
+  const posts=ALL.filter(p=>(activeTag==='全部'||tagsOf(p).includes(activeTag))&&(!q||(p.title+p.summary+tagsOf(p).join(' ')+p.content).toLowerCase().includes(q)));
+  if(!posts.length){list.innerHTML='<p class="empty">没有匹配的文章，换个关键词试试。</p>';return;}
+  list.innerHTML=posts.map(p=>`<a class="post-card" href="article.html?slug=${encodeURIComponent(p.slug)}">
+    ${p.cover?`<img class="cover" src="${escapeHtml(p.cover)}" alt="" loading="lazy">`:'<div class="cover-fallback">🔥</div>'}
+    <div class="post-body"><span class="post-meta">${p.date} · 约 ${readingMinutes(p.content)} 分钟</span>
+    <h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.summary)}</p>
+    <div class="tags">${tagsOf(p).map(t=>`<span class="tag"># ${escapeHtml(t)}</span>`).join('')}</div></div></a>`).join('');
+}
+fetch('posts.json').then(r=>r.json()).then(posts=>{
+  ALL=posts.sort((a,b)=>b.date.localeCompare(a.date));
+  const tagCount={};ALL.forEach(p=>tagsOf(p).forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
+  const words=ALL.reduce((n,p)=>n+p.content.replace(/\s/g,'').length,0);
+  document.querySelector('#stats').innerHTML=
+    `<div class="stat"><b>${ALL.length}</b><span>篇文章</span></div>
+     <div class="stat"><b>${Object.keys(tagCount).length}</b><span>个标签</span></div>
+     <div class="stat"><b>${(words/10000).toFixed(1)}万</b><span>总字数</span></div>
+     <div class="stat"><b>${ALL[0]?.date||'-'}</b><span>最近更新</span></div>`;
+  chipsEl.innerHTML=['全部',...Object.keys(tagCount).sort((a,b)=>tagCount[b]-tagCount[a])]
+    .map(t=>`<button type="button" class="chip${t==='全部'?' on':''}" data-tag="${escapeHtml(t)}">${escapeHtml(t)}${t==='全部'?'':' '+tagCount[t]}</button>`).join('');
+  chipsEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;activeTag=b.dataset.tag;
+    chipsEl.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));render();});
+  render();
+}).catch(()=>{list.innerHTML='<p class="empty">文章索引加载失败，请稍后再试。</p>';});
+document.querySelector('#search').addEventListener('input',e=>{query=e.target.value;render();});
