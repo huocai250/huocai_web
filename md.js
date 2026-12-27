@@ -1,7 +1,7 @@
 // 火柴博客共享层：主题、Markdown 渲染、代码高亮
 (function(){
 const saved=localStorage.getItem('huocai-theme');
-if(saved)document.documentElement.dataset.theme=saved;
+document.documentElement.dataset.theme=saved||'dark'; // 深色默认，安全圈偏好
 window.toggleTheme=()=>{const cur=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=cur;localStorage.setItem('huocai-theme',cur);const b=document.querySelector('#theme-btn');if(b)b.textContent=cur==='light'?'☾ 暗色':'☀ 亮色';};
 document.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('#theme-btn');if(b){b.textContent=document.documentElement.dataset.theme==='light'?'☾ 暗色':'☀ 亮色';b.onclick=window.toggleTheme;}});
 
@@ -18,6 +18,7 @@ function highlight(code,lang){
   s=s.replace(/\b(import|from|def|return|if|else|elif|for|while|class|function|const|let|var|new|await|async|try|except|with|as|in|not|and|or|SELECT|FROM|WHERE|UNION|INSERT|UPDATE|DELETE|CREATE|TABLE|sudo|echo|cd|ls|cat|grep|curl|nmap|python3?|pip|git|docker|bash|sh)\b/g,'<span class="tok-k">$1</span>');
   s=s.replace(/\b(\d+(?:\.\d+)?)\b/g,'<span class="tok-n">$1</span>');
   s=s.replace(/(\s--?[a-zA-Z][\w-]*)/g,'<span class="tok-f">$1</span>');
+  s=s.replace(/^\$ /gm,'<span class="tok-p">$ </span>');
   s=s.replace(/\u0001(\d+)\u0002/g,(_,i)=>stash[+i]);
   return s;
 }
@@ -38,8 +39,11 @@ window.renderMarkdown=function(text){
   const slugify=t=>t.trim().toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g,'-').replace(/^-+|-+$/g,'');
   while(i<lines.length){
     const line=lines[i];
-    if(/^```/.test(line)){const lang=line.slice(3).trim();let buf=[];i++;while(i<lines.length&&!/^```/.test(lines[i]))buf.push(lines[i++]);i++;
-      html+=`<div class="codeblock"><div class="codebar"><span>${esc(lang||'code')}</span><button type="button" class="copy-btn">复制</button></div><pre><code>${highlight(buf.join('\n'),lang)}</code></pre></div>`;continue;}
+    if(/^```/.test(line)){const lang=line.slice(3).trim().toLowerCase();let buf=[];i++;while(i<lines.length&&!/^```/.test(lines[i]))buf.push(lines[i++]);i++;
+      const isOut=/^(output|out|console|result|输出)$/.test(lang),isCmd=/^(bash|sh|shell|zsh|powershell|ps1|cmd)$/.test(lang);
+      const label=isOut?'输出 OUTPUT':isCmd?`命令 ${lang.toUpperCase()}`:(lang||'code');
+      const gutter=buf.map((_,n)=>n+1).join('\n');
+      html+=`<div class="codeblock${isOut?' is-output':''}${isCmd?' is-cmd':''}"><div class="codebar"><span>${esc(label)}</span><button type="button" class="copy-btn">复制</button></div><div class="code-scroll"><div class="gutter" aria-hidden="true">${gutter}</div><pre><code>${highlight(buf.join('\n'),lang)}</code></pre></div></div>`;continue;}
     const h=line.match(/^(#{1,4})\s+(.+)/);
     if(h){const lv=h[1].length,id=slugify(h[2]);if(lv<=3)toc.push({lv,text:h[2],id});html+=`<h${lv} id="${id}">${inline(h[2])}</h${lv}>`;i++;continue;}
     if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)){html+='<hr>';i++;continue;}

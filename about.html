@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="火柴：网络安全与渗透测试学习者，Webscanner 与 ARTEX-NEXT 作者，公众号「火柴的渗透日记」。">
+<meta name="theme-color" content="#0a0f2a">
+<meta property="og:title" content="关于火柴 / 火柴的渗透日记"><meta property="og:description" content="火柴：网络安全与渗透测试学习者，Webscanner 与 ARTEX-NEXT 作者，公众号「火柴的渗透日记」。"><meta property="og:type" content="website">
+<title>关于火柴 / 火柴的渗透日记</title><link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="火柴的渗透日记 RSS" href="feed.xml">
+<link rel="icon" href="icon.svg"></head>
+<body><div class="fluid" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+<header class="topbar glass"><a class="brand" href="./">🔥 HUOCAI<span>/</span>TECH_LOG</a>
+<nav><a href="./#posts">文章</a><a href="columns.html">专栏</a><a href="tools.html">工具速查</a><a href="roadmap.html">学习路线</a><a href="archive.html">归档</a><a href="about.html">关于</a><a href="links.html">友链</a><button type="button" class="nav-search" data-palette>🔍 Ctrl K</button><a href="editor.html" class="write-link">+ 写文章</a><button id="theme-btn" type="button">☀ 亮色</button></nav></header>
+
+<main>
+<section class="page-hero glass"><p class="prompt"><span>huocai@lab</span>:~$ <b>whoami --full</b></p>
+<h1>关于火柴 🔥</h1><p class="lede">网络安全与渗透测试学习者，喜欢把学到的东西做成工具、写成文章。白天写代码，晚上打靶场，公众号「火柴的渗透日记」持续更新，番茄小说《全宗都欠我人情，我靠收账成仙》也在连载。</p>
+<div class="stats">
+<div class="stat glass"><b>90</b><span>Webscanner 模块</span></div>
+<div class="stat glass"><b>8595</b><span>PoC 模板</span></div>
+<div class="stat glass"><b>v1.2.0</b><span>ARTEX-NEXT</span></div>
+<div class="stat glass"><b>每日</b><span>公众号更新</span></div></div></section>
+<section class="panel glass"><h2>🌳 技能树</h2><div id="skills"></div></section>
+<section><div class="section-title"><h2>🛠️ 我的项目</h2><span class="line"></span></div>
+<div class="projects">
+<a class="project glass" href="projects.html"><span class="tag">扫描器</span><h3>Webscanner</h3><p>90 个模块、8595 个 PoC 模板的 Web 漏洞扫描器。</p></a>
+<a class="project glass" href="projects.html"><span class="tag">AI 渗透</span><h3>ARTEX-NEXT</h3><p>AI 自主渗透测试系统，三大 AI 自动下发与 Worker 执行。</p></a>
+<a class="project glass" href="https://github.com/huocai250" target="_blank" rel="noreferrer"><span class="tag">GitHub</span><h3>huocai250</h3><p>全部开源项目与代码。</p></a>
+</div></section>
+<section class="panel glass"><h2>📮 找到我</h2>
+<p>微信公众号：<b>火柴的渗透日记</b>（微信搜一搜）· 今日头条：<b>火柴</b> · GitHub：<a href="https://github.com/huocai250" target="_blank" rel="noreferrer">github.com/huocai250</a> · RSS：<a href="feed.xml">feed.xml</a></p>
+<p>博客评论免登录，文章下方填昵称即可留言；想交换友链看<a href="links.html">友链页</a>。</p></section>
+<section class="panel glass"><h2>🕰️ 时间线</h2><div class="timeline">
+<div><time>2026-08</time><p>第一次部署个人博客，GitHub Pages 上线。</p></div>
+<div><time>2026-12-25</time><p>公众号「火柴的渗透日记」开始每日两篇，DVWA / Nmap 实操发布。</p></div>
+<div><time>2026-12-26</time><p>Webscanner v14.6.0 发布（90 模块）；博客液态玻璃重写。</p></div>
+<div><time>2026-12-27</time><p>ARTEX-NEXT v1.2.0 发布；博客 20 项升级：专栏、速查、路线、PWA、免登录评论。</p></div>
+</div></section>
+</main>
+<footer class="glass"><span>© 2026 HUOCAI · 火柴的渗透日记</span>
+<span class="visit-stats">👀 PV <span id="busuanzi_value_site_pv">--</span> · UV <span id="busuanzi_value_site_uv">--</span></span>
+<a href="feed.xml">RSS</a><a href="sitemap.xml">SITEMAP</a><a href="editor.html">WRITE_A_POST →</a></footer>
+<script src="md.js"></script><script src="site.js"></script><script>
+const SKILLS=[['渗透测试 / Web 安全',85],['安全工具开发（Python）',88],['Go 后端开发',75],['漏洞挖掘 / SRC',70],['Linux / 网络基础',80],['技术写作',82]];
+document.querySelector('#skills').innerHTML=SKILLS.map(([n,v])=>
+`<div class="skill"><div class="row"><span>${n}</span><span>${v}%</span></div><div class="bar"><i style="width:${v}%"></i></div></div>`).join('');
+</script>
+</body></html>

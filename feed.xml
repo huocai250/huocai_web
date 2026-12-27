@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>火柴的渗透日记</title>
+  <link>https://huocai250.github.io/huocai_web/</link>
+  <atom:link href="https://huocai250.github.io/huocai_web/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>网络安全与渗透测试实操记录：CVE、工具速查、靶场复盘、EduSRC 经验。</description>
+  <language>zh-CN</language>
+  <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>CVE 编号怎么读：从编号、CVSS 评分到影响判断一次讲清</title>
+    <link>https://huocai250.github.io/huocai_web/article.html?slug=2026-12-27-cve-guide</link>
+    <guid isPermaLink="false">2026-12-27-cve-guide</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description>CVE 编号只是身份证，严重程度看 CVSS。教你去哪查权威信息、用三步判断漏洞对自己的环境有没有影响。</description>
+    <category>CVE</category>
+    <category>漏洞分析</category>
+  </item>
+  <item>
+    <title>EduSRC 新手第一份报告怎么写：从选校、验证到提交，避开这 6 个坑</title>
+    <link>https://huocai250.github.io/huocai_web/article.html?slug=2026-12-27-edusrc-first-report</link>
+    <guid isPermaLink="false">2026-12-27-edusrc-first-report</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description>大家好，我是火柴。…</description>
+    <category>EduSRC</category>
+    <category>漏洞挖掘</category>
+  </item>
+  <item>
+    <title>Burp Suite 抓包改包实操：拦截、改参、重放一次跑明白</title>
+    <link>https://huocai250.github.io/huocai_web/article.html?slug=2026-12-26-burp-suite</link>
+    <guid isPermaLink="false">2026-12-26-burp-suite</guid>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+    <description>上一篇我们用 Nmap 把目标的端口和服务摸清了。摸清之后下一步，就是看浏览器和服务器之间到底在传什么。Burp Suite 就是干这个的：它站在浏览器和服务器中间，请求先到它手里…</description>
+    <category>安全工具</category>
+    <category>Burp Suite</category>
+  </item>
+  <item>
+    <title>Nmap 实操入门：从存活探测到服务版本识别，常用扫描一次跑明白</title>
+    <link>https://huocai250.github.io/huocai_web/article.html?slug=2026-12-25-nmap</link>
+    <guid isPermaLink="false">2026-12-25-nmap</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <description>学渗透，绕不开信息收集。信息收集做不好，后面打什么都是瞎猜。Nmap 就是这一环节最基础、也最常用的工具：先看目标活没活，再看开了哪些端口，最后看端口上跑的是什么服务、什么版本。…</description>
+    <category>安全工具</category>
+    <category>Nmap</category>
+  </item>
+  <item>
+    <title>DVWA SQL 注入 Low 实操复盘：手动判断、联合查询与参数化防御一次讲清</title>
+    <link>https://huocai250.github.io/huocai_web/article.html?slug=2026-12-25-dvwa-sqli-low</link>
+    <guid isPermaLink="false">2026-12-25-dvwa-sqli-low</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <description>很多新手学 SQL 注入，第一反应就是打开 sqlmap 一把梭。工具当然好用，但如果连“为什么这里能注入、页面为什么会回显、最后该怎么修”都说不清，到了 EduSRC 或者真实的…</description>
+    <category>靶场实战</category>
+    <category>SQL注入</category>
+  </item>
+  <item>
+    <title>第一次部署我的博客</title>
+    <link>https://huocai250.github.io/huocai_web/article.html?slug=2026-08-19-%E7%AC%AC%E4%B8%80%E6%AC%A1%E9%83%A8%E7%BD%B2%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2</link>
+    <guid isPermaLink="false">2026-08-19-第一次部署我的博客</guid>
+    <pubDate>Wed, 19 Aug 2026 00:00:00 GMT</pubDate>
+    <description>博客部署问题</description>
+    <category>博客部署</category>
+  </item>
+  <item>
+    <title>从这里开始：构建我的技术学习系统</title>
+    <link>https://huocai250.github.io/huocai_web/article.html?slug=2026-08-19-welcome-tech-log</link>
+    <guid isPermaLink="false">2026-08-19-welcome-tech-log</guid>
+    <pubDate>Wed, 19 Aug 2026 00:00:00 GMT</pubDate>
+    <description>用公开写作、可运行的项目和持续复盘，把每一次学习变成可积累的资产。</description>
+    <category>LEARNING</category>
+  </item>
+</channel>
+</rss>

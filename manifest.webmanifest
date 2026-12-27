@@ -1,0 +1,14 @@
+{
+  "name": "火柴的渗透日记",
+  "short_name": "火柴博客",
+  "description": "网络安全与渗透测试实操记录：CVE、工具速查、靶场复盘、EduSRC 经验。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0f2a",
+  "theme_color": "#0a0f2a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

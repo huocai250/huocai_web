@@ -9,10 +9,11 @@ function say(msg,err){statusLine.className='publish-status'+(err?' error':'');st
 function currentPost(){
   const title=document.querySelector('#title').value.trim(),summary=document.querySelector('#summary').value.trim(),
   tags=document.querySelector('#tag').value.split(/[,，]/).map(t=>t.trim()).filter(Boolean),
-  cover=document.querySelector('#cover').value.trim(),content=contentEl.value.trim();
+  cover=document.querySelector('#cover').value.trim(),content=contentEl.value.trim(),
+  category=document.querySelector('#category').value,difficulty=document.querySelector('#difficulty').value;
   if(!title||!summary||!content)throw new Error('标题、摘要、正文都要填。');
   const date=new Date().toISOString().slice(0,10);
-  return{slug:`${date}-${slugify(title)}`,title,summary,tags:tags.length?tags:['技术记录'],date,...(cover?{cover}:{}),content};
+  return{slug:`${date}-${slugify(title)}`,title,summary,tags:tags.length?tags:['技术记录'],category,difficulty,date,...(cover?{cover}:{}),content};
 }
 function download(name,text,type='application/json'){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));
@@ -29,7 +30,7 @@ let timer;function updatePreview(){clearTimeout(timer);timer=setTimeout(()=>{
 },200);}
 contentEl.addEventListener('input',updatePreview);
 // 草稿自动保存
-const draftFields=['title','tag','summary','cover','content'];
+const draftFields=['title','tag','summary','cover','content','category','difficulty'];
 draftFields.forEach(id=>{const el=document.querySelector('#'+id);const v=localStorage.getItem('huocai-draft-'+id);
   if(v&&!el.value)el.value=v;el.addEventListener('input',()=>localStorage.setItem('huocai-draft-'+id,el.value));});
 updatePreview();
@@ -41,10 +42,40 @@ function renderLocal(){
     <button class="btn" type="button" data-del="${escapeHtml(p.slug)}">删除</button></div></div>`).join('');
   list.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{saveLocal(loadLocal().filter(p=>p.slug!==b.dataset.del));renderLocal();say('已删除本地文章。');});
 }
-renderLocal();
+
+// ---------- 敏感信息脱敏提示 ----------
+const REDACT_RULES=[
+ [/\b(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\b/g,'IP 地址',
+   v=>!/^(127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0|255\.)/.test(v)],
+ [/[\w.+-]+@[\w-]+\.[\w.]+/g,'邮箱'],
+ [/\b1[3-9]\d{9}\b/g,'手机号'],
+ [/(ghp_|github_pat_|sk-|AKIA|xox[baprs]-)[A-Za-z0-9_\-]{8,}/g,'疑似密钥/令牌'],
+ [/(password|passwd|pwd|secret|token)\s*[:=]\s*\S+/gi,'疑似口令字段'],
+];
+function scanRedact(){
+  const text=['#title','#summary'].map(q=>document.querySelector(q).value).join('\n')+'\n'+contentEl.value;
+  const hits=[];
+  for(const [re,label,filter] of REDACT_RULES){
+    const found=[...new Set(text.match(re)||[])].filter(v=>!filter||filter(v));
+    found.slice(0,5).forEach(v=>hits.push(label+'：'+v.slice(0,4)+'***'+v.slice(-2)));
+  }
+  const box=document.querySelector('#redact-warn');
+  box.hidden=!hits.length;
+  if(hits.length)box.innerHTML='<b>⚠️ 脱敏提示</b>：正文里检测到疑似敏感信息，发布前请确认已打码（真实 IP / 邮箱 / 手机号 / 密钥不要直接公开）：<ul>'
+    +hits.map(h=>'<li>'+escapeHtml(h)+'</li>').join('')+'</ul>';
+  return hits;
+}
+['title','summary'].forEach(id=>document.querySelector('#'+id).addEventListener('input',scanRedact));
+contentEl.addEventListener('input',scanRedact);
+function confirmRedact(){
+  const hits=scanRedact();
+  return !hits.length||confirm('检测到疑似敏感信息（'+hits.length+' 处），确认已脱敏并继续发布？');
+}
+renderLocal();scanRedact();
 // 本地发布：存 localStorage，首页/文章页合并显示
 form.addEventListener('submit',event=>{
   event.preventDefault();
+  if(!confirmRedact())return;
   try{
     const post=currentPost(),posts=loadLocal().filter(p=>p.slug!==post.slug);
     posts.unshift(post);saveLocal(posts);renderLocal();
@@ -54,6 +85,7 @@ form.addEventListener('submit',event=>{
 });
 // 导出合并 posts.json（线上现有 + 本地全部 + 当前编辑中一篇）
 document.querySelector('#export-json').onclick=async()=>{
+  if(!confirmRedact())return;
   try{
     const online=await fetch('posts.json').then(r=>r.json());
     const merged=new Map(online.map(p=>[p.slug,p]));
