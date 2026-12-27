@@ -110,3 +110,150 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 })();
+
+// ---------- 真液态玻璃折射：SVG feDisplacementMap 位移图 ----------
+// 参考 Clinamen liquid glass：按元素尺寸生成位移图（中心中性灰、边缘向外弯），
+// feImage 载入后 feDisplacementMap 弯折 backdrop，导航/Hero 再叠 RGB 三通道色散。
+// 仅 Chromium 支持 backdrop-filter:url()；不支持时元素停留在 .liquid 清晰玻璃档。
+(function(){
+  var TARGETS='.topbar,.hero,.page-hero,.post-card,.column-card,.project,.link-card,footer.glass';
+  var supported=false;
+  try{supported=CSS.supports('backdrop-filter','url("#lg-probe") blur(2px)');}catch(e){}
+  // 即使不支持折射也给目标元素上 .liquid（更透+镜面边），正文 .article/.panel 不动
+  function markLiquid(root){
+    (root||document).querySelectorAll(TARGETS).forEach(function(el){el.classList.add('liquid');});
+  }
+  if(!supported){
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){markLiquid();});
+    else markLiquid();
+    new MutationObserver(function(){markLiquid();}).observe(document.documentElement,{childList:true,subtree:true});
+    return;
+  }
+  document.documentElement.classList.add('lg-refract');
+
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('aria-hidden','true');
+  svg.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+  var defs=document.createElementNS(NS,'defs');svg.appendChild(defs);
+  document.documentElement.appendChild(svg);
+
+  var seq=0, filters=new WeakMap();
+
+  // 位移图：R=水平偏移，G=垂直偏移；128 为中性，边缘带内向外渐增（凸透镜边缘）
+  function displacementMap(w,h){
+    var s=Math.min(1,384/Math.max(w,h));
+    var cw=Math.max(8,Math.round(w*s)), ch=Math.max(8,Math.round(h*s));
+    var rim=Math.max(10,Math.min(56,Math.min(w,h)*0.42))*s; // 折射边缘带宽（画布像素）
+    var c=document.createElement('canvas');c.width=cw;c.height=ch;
+    var ctx=c.getContext('2d'), img=ctx.createImageData(cw,ch), d=img.data;
+    function fall(t){return t>=1?0:(1-t)*(1-t)*(1+0.6*t);} // 边缘最强、向内平滑衰减
+    for(var y=0;y<ch;y++){
+      var ny=0;
+      if(y<rim)ny=-fall(y/rim); else if(y>ch-1-rim)ny=fall((ch-1-y)/rim);
+      for(var x=0;x<cw;x++){
+        var nx=0;
+        if(x<rim)nx=-fall(x/rim); else if(x>cw-1-rim)nx=fall((cw-1-x)/rim);
+        var i=(y*cw+x)*4;
+        d[i]=Math.round(128+127*nx);
+        d[i+1]=Math.round(128+127*ny);
+        d[i+2]=128; d[i+3]=255;
+      }
+    }
+    ctx.putImageData(img,0,0);
+    return c.toDataURL('image/png');
+  }
+
+  function buildFilter(el,w,h,scale,chromatic){
+    var id='lg-'+(++seq);
+    var f=document.createElementNS(NS,'filter');
+    f.setAttribute('id',id);
+    f.setAttribute('x','0%');f.setAttribute('y','0%');
+    f.setAttribute('width','100%');f.setAttribute('height','100%');
+    f.setAttribute('color-interpolation-filters','sRGB');
+    var fe=document.createElementNS(NS,'feImage');
+    fe.setAttribute('href',displacementMap(w,h));
+    fe.setAttribute('x','0');fe.setAttribute('y','0');
+    fe.setAttribute('width','100%');fe.setAttribute('height','100%');
+    fe.setAttribute('preserveAspectRatio','none');
+    fe.setAttribute('result','map');
+    f.appendChild(fe);
+    function disp(sc,result){
+      var m=document.createElementNS(NS,'feDisplacementMap');
+      m.setAttribute('in','SourceGraphic');m.setAttribute('in2','map');
+      m.setAttribute('scale',sc.toFixed(1));
+      m.setAttribute('xChannelSelector','R');m.setAttribute('yChannelSelector','G');
+      if(result)m.setAttribute('result',result);
+      f.appendChild(m);return m;
+    }
+    if(chromatic){
+      // RGB 三通道不同位移量叠加 = 边缘色散（色差镶边）
+      var chans=[['r',scale*1.15,'1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+                 ['g',scale,     '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+                 ['b',scale*0.85,'0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0']];
+      chans.forEach(function(ch){
+        disp(ch[1],'d'+ch[0]);
+        var cm=document.createElementNS(NS,'feColorMatrix');
+        cm.setAttribute('in','d'+ch[0]);cm.setAttribute('type','matrix');
+        cm.setAttribute('values',ch[2]);cm.setAttribute('result','c'+ch[0]);
+        f.appendChild(cm);
+      });
+      [['cr','cg','rg'],['rg','cb',null]].forEach(function(b){
+        var bl=document.createElementNS(NS,'feBlend');
+        bl.setAttribute('in',b[0]);bl.setAttribute('in2',b[1]);
+        bl.setAttribute('mode','screen');
+        if(b[2])bl.setAttribute('result',b[2]);
+        f.appendChild(bl);
+      });
+    }else{
+      disp(scale,null);
+    }
+    defs.appendChild(f);
+    return {id:id,node:f,w:w,h:h};
+  }
+
+  function paramsFor(el){
+    if(el.classList.contains('topbar'))return{scale:66,blur:3.5,chromatic:true};
+    if(el.classList.contains('hero')||el.classList.contains('page-hero'))return{scale:88,blur:2.5,chromatic:true};
+    if(el.tagName==='FOOTER')return{scale:54,blur:3.5,chromatic:false};
+    return{scale:58,blur:2,chromatic:false}; // 卡片
+  }
+
+  function apply(el){
+    var r=el.getBoundingClientRect();
+    if(r.width<40||r.height<24)return;
+    var prev=filters.get(el);
+    if(prev&&Math.abs(prev.w-r.width)<24&&Math.abs(prev.h-r.height)<24)return;
+    if(prev)prev.node.remove();
+    var p=paramsFor(el);
+    var built=buildFilter(el,r.width,r.height,p.scale,p.chromatic);
+    filters.set(el,built);
+    el.classList.add('liquid');
+    el.style.backdropFilter='url("#'+built.id+'") blur('+p.blur+'px) saturate(150%) brightness(1.06)';
+    el.style.webkitBackdropFilter=el.style.backdropFilter;
+  }
+
+  function scan(root){
+    (root||document).querySelectorAll(TARGETS).forEach(apply);
+  }
+  var scanTimer=null;
+  function scanSoon(){
+    clearTimeout(scanTimer);
+    scanTimer=setTimeout(function(){scan();},60);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scanSoon);
+  else scanSoon();
+  // 文章/专栏卡片是 fetch 后动态渲染的，监听新增节点补上折射
+  new MutationObserver(scanSoon).observe(document.documentElement,{childList:true,subtree:true});
+  // 尺寸变化（窗口缩放/导航换行）时位移图按新尺寸重建
+  var rzTimer=null;
+  addEventListener('resize',function(){
+    clearTimeout(rzTimer);
+    rzTimer=setTimeout(function(){
+      document.querySelectorAll(TARGETS).forEach(function(el){
+        var prev=filters.get(el);
+        if(prev&&(Math.abs(prev.w-el.offsetWidth)>=24||Math.abs(prev.h-el.offsetHeight)>=24))apply(el);
+      });
+    },180);
+  });
+})();

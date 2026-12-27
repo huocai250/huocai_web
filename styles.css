@@ -375,3 +375,47 @@ html[data-theme=light] .tag.diff-入门{color:#15803d}html[data-theme=light] .ta
   -webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%)}
 #cheat-search::placeholder,#cve-input::placeholder{color:var(--faint)}
 #cheat-search:focus,#cve-input:focus{border-color:rgba(255,150,60,.7);box-shadow:var(--inset),0 0 0 4px rgba(224,127,62,.18)}
+
+/* ===== 真液态玻璃折射（Clinamen 式 SVG 位移图）=====
+   折射要有东西可弯：流体光晕之上再压一层低对比轮廓（网格+同心环），
+   导航/Hero/卡片边缘用 feDisplacementMap 弯折它；正文面板保持普通玻璃。 */
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 86% 10%,transparent 0 116px,rgba(255,255,255,.24) 117px 118px,transparent 119px),
+    radial-gradient(circle at 86% 10%,transparent 0 176px,rgba(255,255,255,.10) 177px 178px,transparent 179px),
+    radial-gradient(circle at 86% 10%,transparent 0 240px,rgba(255,255,255,.07) 241px 242px,transparent 243px),
+    radial-gradient(circle at 6% 82%,transparent 0 138px,rgba(255,255,255,.19) 139px 140px,transparent 141px),
+    radial-gradient(circle at 6% 82%,transparent 0 202px,rgba(255,255,255,.08) 203px 204px,transparent 205px),
+    linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px);
+  background-size:auto,auto,auto,auto,auto,72px 72px,72px 72px}
+html[data-theme=light] body::after{
+  background:
+    radial-gradient(circle at 86% 10%,transparent 0 116px,rgba(38,64,110,.20) 117px 118px,transparent 119px),
+    radial-gradient(circle at 86% 10%,transparent 0 176px,rgba(38,64,110,.13) 177px 178px,transparent 179px),
+    radial-gradient(circle at 86% 10%,transparent 0 240px,rgba(38,64,110,.09) 241px 242px,transparent 243px),
+    radial-gradient(circle at 6% 82%,transparent 0 138px,rgba(38,64,110,.16) 139px 140px,transparent 141px),
+    radial-gradient(circle at 6% 82%,transparent 0 202px,rgba(38,64,110,.10) 203px 204px,transparent 205px),
+    linear-gradient(rgba(38,64,110,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(38,64,110,.08) 1px,transparent 1px);
+  background-size:auto,auto,auto,auto,auto,72px 72px,72px 72px}
+/* liquid 元素：比普通玻璃更透（模糊小，折射才看得见），镜面边缘高光加强。
+   支持 backdrop-filter:url() 的浏览器由 site.js 注入位移滤镜；
+   不支持的（Safari/Firefox）停留在这一档清晰玻璃，不糊成一团。 */
+.liquid{
+  background:linear-gradient(145deg,var(--glass2),var(--glass3) 55%,var(--glass3)),
+    linear-gradient(115deg,rgba(255,255,255,.34),transparent 40%);
+  -webkit-backdrop-filter:blur(10px) saturate(145%) brightness(1.06);
+  backdrop-filter:blur(10px) saturate(145%) brightness(1.06);
+  border-color:rgba(255,255,255,.52);
+  box-shadow:var(--shadow),
+    inset 0 1.5px 0 rgba(255,255,255,.72),
+    inset 0 -1px 0 rgba(255,255,255,.20),
+    inset 1.5px 0 0 rgba(255,255,255,.30),
+    inset -1.5px 0 0 rgba(255,255,255,.16)}
+html[data-theme=light] .liquid{border-color:rgba(255,255,255,.98)}
+/* 折射开启后玻璃再透一档，边缘扭曲不被模糊吃掉 */
+html.lg-refract .liquid{
+  background:linear-gradient(145deg,var(--glass3),transparent 58%,var(--glass3)),
+    linear-gradient(115deg,rgba(255,255,255,.26),transparent 40%)}
+html.lg-refract .hero.liquid::before,html.lg-refract .page-hero.liquid::before{opacity:.5}
