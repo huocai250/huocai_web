@@ -6,7 +6,18 @@
   <atom:link href="https://huocai250.github.io/huocai_web/feed.xml" rel="self" type="application/rss+xml"/>
   <description>网络安全与渗透测试实操记录：CVE、工具速查、靶场复盘、EduSRC 经验。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Wireshark 与 tshark 抓包实操：过滤器、DNS/TCP 排查与 TLS 握手一次跑明白</title>
+    <link>https://huocai250.github.io/huocai_web/article.html?slug=2026-12-30-wireshark-tshark</link>
+    <guid isPermaLink="false">2026-12-30-wireshark-tshark</guid>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    <description>在本地环境用 Wireshark 和 tshark 抓包：分清捕获与显示过滤器，提取 HTTP 请求，靠 DNS/TCP 包定位连不上，再看 HTTPS 握手里能读到什么。</description>
+    <category>Wireshark</category>
+    <category>tshark</category>
+    <category>抓包分析</category>
+    <category>网络排查</category>
+  </item>
   <item>
     <title>DVWA 反射型 XSS 实操复盘：定位输出点、验证执行与输出编码防御一次讲清</title>
     <link>https://huocai250.github.io/huocai_web/article.html?slug=2026-12-29-dvwa-xss-reflected</link>
