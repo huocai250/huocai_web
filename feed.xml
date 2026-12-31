@@ -6,7 +6,18 @@
   <atom:link href="https://huocai250.github.io/huocai_web/feed.xml" rel="self" type="application/rss+xml"/>
   <description>网络安全与渗透测试实操记录：CVE、工具速查、靶场复盘、EduSRC 经验。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>EduSRC 资产梳理实操：先确认授权范围，再用 subfinder + httpx 摸清子域名</title>
+    <link>https://huocai250.github.io/huocai_web/article.html?slug=2026-12-31-edusrc-asset-inventory</link>
+    <guid isPermaLink="false">2026-12-31-edusrc-asset-inventory</guid>
+    <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+    <description>EduSRC 测试先过授权关：确认收录范围后，用 subfinder 被动收集子域名，清洗去重剔除越界资产，再用 httpx 限速探活，整理成可复核的资产表。</description>
+    <category>EduSRC</category>
+    <category>资产梳理</category>
+    <category>subfinder</category>
+    <category>httpx</category>
+  </item>
   <item>
     <title>Wireshark 与 tshark 抓包实操：过滤器、DNS/TCP 排查与 TLS 握手一次跑明白</title>
     <link>https://huocai250.github.io/huocai_web/article.html?slug=2026-12-30-wireshark-tshark</link>
