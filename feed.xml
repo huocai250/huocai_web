@@ -6,7 +6,18 @@
   <atom:link href="https://huocai250.github.io/huocai_web/feed.xml" rel="self" type="application/rss+xml"/>
   <description>网络安全与渗透测试实操记录：CVE、工具速查、靶场复盘、EduSRC 经验。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>CVE-2021-44228 Log4Shell 解读实操：确认受影响版本、盘点 log4j-core 与修复验证一次讲清</title>
+    <link>https://huocai250.github.io/huocai_web/article.html?slug=2027-01-01-cve-2021-44228-log4shell</link>
+    <guid isPermaLink="false">2027-01-01-cve-2021-44228-log4shell</guid>
+    <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+    <description>以 CVSS 10.0 的 Log4Shell 为例走一遍防御流程：讲清 JNDI 查找原理与 2.17.1 修复底线，盘点嵌套依赖里的 log4j-core，翻日志找探测痕迹，升级后重跑盘点验证闭环。</description>
+    <category>CVE</category>
+    <category>Log4Shell</category>
+    <category>Log4j</category>
+    <category>漏洞防御</category>
+  </item>
   <item>
     <title>EduSRC 资产梳理实操：先确认授权范围，再用 subfinder + httpx 摸清子域名</title>
     <link>https://huocai250.github.io/huocai_web/article.html?slug=2026-12-31-edusrc-asset-inventory</link>
