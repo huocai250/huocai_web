@@ -6,7 +6,18 @@
   <atom:link href="https://huocai250.github.io/huocai_web/feed.xml" rel="self" type="application/rss+xml"/>
   <description>网络安全与渗透测试实操记录：CVE、工具速查、靶场复盘、EduSRC 经验。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>零基础学网络安全 90 天路线实操：本地靶场、工具顺序、笔记复盘一次排清</title>
+    <link>https://huocai250.github.io/huocai_web/article.html?slug=2027-01-02-security-learning-90-days</link>
+    <guid isPermaLink="false">2027-01-02-security-learning-90-days</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    <description>给零基础排一条能落地的 90 天路线：前两周补 Linux、网络与 HTTP 地基，接着用 Docker 搭本地 DVWA 靶场，按注入、XSS、上传、越权逐类过原理与防御，再学深 Nmap、Burp 等四个工具，最后产出一份可复现的完整报告。</description>
+    <category>学习路线</category>
+    <category>靶场</category>
+    <category>入门</category>
+    <category>复盘</category>
+  </item>
   <item>
     <title>CVE-2021-44228 Log4Shell 解读实操：确认受影响版本、盘点 log4j-core 与修复验证一次讲清</title>
     <link>https://huocai250.github.io/huocai_web/article.html?slug=2027-01-01-cve-2021-44228-log4shell</link>
